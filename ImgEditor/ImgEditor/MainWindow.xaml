@@ -285,7 +285,6 @@
                                         <Grid.ColumnDefinitions>
                                             <ColumnDefinition Width="Auto" />
                                             <ColumnDefinition Width="*" />
-                                            <ColumnDefinition Width="18" />
                                         </Grid.ColumnDefinitions>
 
                                         <Border Grid.Column="0"
@@ -313,25 +312,17 @@
                                         </Border>
 
                                         <StackPanel Grid.Column="1"
-                                                    Margin="10,0,4,0"
+                                                    Margin="10,0,10,0"
                                                     VerticalAlignment="Center">
                                             <TextBlock Text="{Binding FileName}"
                                                        FontSize="11"
                                                        Foreground="#202124"
                                                        TextTrimming="CharacterEllipsis" />
-                                            <TextBlock Text="{Binding StatusText}"
+                                            <TextBlock Text="{Binding DimensionText}"
                                                        FontSize="10"
                                                        Foreground="{StaticResource TextMutedBrush}"
                                                        Margin="0,2,0,0" />
                                         </StackPanel>
-
-                                        <Ellipse Grid.Column="2"
-                                                 Width="10"
-                                                 Height="10"
-                                                 Fill="{StaticResource DirtyBrush}"
-                                                 HorizontalAlignment="Center"
-                                                 VerticalAlignment="Center"
-                                                 Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}" />
                                     </Grid>
                                 </DataTemplate>
                             </ListBox.ItemTemplate>

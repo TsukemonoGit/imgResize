@@ -162,11 +162,68 @@ public static class ImageProcessor
         try
         {
             image.Write(temporaryPath, ToMagickFormat(format));
-            File.Move(temporaryPath, fullPath, overwrite: true);
+            ReplaceFile(temporaryPath, fullPath);
         }
         finally
         {
             TryDelete(temporaryPath);
+        }
+    }
+
+    /// <summary>
+    /// 一時ファイルを保存先へ置換する。
+    /// 読み取り専用属性が付いた既存ファイルは MoveFileEx で置換できず
+    /// UnauthorizedAccessException になるため、属性を一時的に解除して再試行する。
+    /// </summary>
+    private static void ReplaceFile(string temporaryPath, string fullPath)
+    {
+        var hadReadOnly = false;
+        var originalAttributes = default(FileAttributes);
+
+        if (File.Exists(fullPath))
+        {
+            originalAttributes = File.GetAttributes(fullPath);
+            hadReadOnly = (originalAttributes & FileAttributes.ReadOnly) != 0;
+            if (hadReadOnly)
+            {
+                File.SetAttributes(fullPath, originalAttributes & ~FileAttributes.ReadOnly);
+            }
+        }
+
+        try
+        {
+            File.Move(temporaryPath, fullPath, overwrite: true);
+        }
+        catch
+        {
+            // 置換に失敗した場合は、元の読み取り専用属性へ戻す。
+            if (hadReadOnly)
+            {
+                TrySetAttributes(fullPath, originalAttributes);
+            }
+
+            throw;
+        }
+
+        // 保存は成功したが、元の保護状態を尊重して読み取り専用属性を復元する。
+        if (hadReadOnly)
+        {
+            TrySetAttributes(fullPath, originalAttributes);
+        }
+    }
+
+    private static void TrySetAttributes(string path, FileAttributes attributes)
+    {
+        try
+        {
+            if (File.Exists(path))
+            {
+                File.SetAttributes(path, attributes);
+            }
+        }
+        catch
+        {
+            // 属性の復元失敗は保存自体の成否に影響させない。
         }
     }
 

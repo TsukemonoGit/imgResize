@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Media.Imaging;
-using ImgEditor.Resources;
 
 namespace ImgEditor.Models;
 
@@ -15,7 +14,6 @@ public sealed class ImageItem : INotifyPropertyChanged
     private int _originalWidth;
     private int _originalHeight;
     private bool _isDirty;
-    private bool _hasBeenSaved;
     private bool _thumbnailFailed;
     private DateTime? _lastSavedAt;
 
@@ -57,25 +55,7 @@ public sealed class ImageItem : INotifyPropertyChanged
     public bool IsDirty
     {
         get => _isDirty;
-        set
-        {
-            if (SetField(ref _isDirty, value))
-            {
-                OnPropertyChanged(nameof(StatusText));
-            }
-        }
-    }
-
-    public bool HasBeenSaved
-    {
-        get => _hasBeenSaved;
-        set
-        {
-            if (SetField(ref _hasBeenSaved, value))
-            {
-                OnPropertyChanged(nameof(StatusText));
-            }
-        }
+        set => SetField(ref _isDirty, value);
     }
 
     public bool ThumbnailFailed
@@ -93,15 +73,8 @@ public sealed class ImageItem : INotifyPropertyChanged
     /// <summary>サムネイル生成の多重起動を防ぐフラグ（UI スレッドのみで使用）。</summary>
     public bool ThumbnailLoading { get; set; }
 
-    public string StatusText
-    {
-        get
-        {
-            var size = HasDimensions ? $"{OriginalWidth}×{OriginalHeight}" : "—";
-            var state = IsDirty ? Strings.Editing : HasBeenSaved ? Strings.Edited : Strings.Unedited;
-            return $"{size}・{state}";
-        }
-    }
+    /// <summary>一覧に表示する現在のファイルサイズ。保存成功時に出力サイズへ更新する。</summary>
+    public string DimensionText => HasDimensions ? $"{OriginalWidth}×{OriginalHeight}" : "—";
 
     public void SetDimensions(int width, int height)
     {
@@ -113,7 +86,7 @@ public sealed class ImageItem : INotifyPropertyChanged
         OriginalWidth = width;
         OriginalHeight = height;
         OnPropertyChanged(nameof(HasDimensions));
-        OnPropertyChanged(nameof(StatusText));
+        OnPropertyChanged(nameof(DimensionText));
     }
 
     private bool SetField<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)

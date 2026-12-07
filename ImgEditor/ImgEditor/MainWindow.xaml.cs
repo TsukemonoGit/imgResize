@@ -867,8 +867,18 @@ public partial class MainWindow : Window
                 targetPath));
 
             item.IsDirty = false;
-            item.HasBeenSaved = true;
             item.LastSavedAt = DateTime.Now;
+
+            // 元ファイルを置き換えた場合のみ、一覧のサイズを保存後の実サイズへ更新する。
+            // 別名保存や形式変更では元ファイルが残るため、表示は元サイズのまま維持する。
+            if (string.Equals(
+                    Path.GetFullPath(targetPath),
+                    Path.GetFullPath(item.FilePath),
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                item.SetDimensions(outputSize.Width, outputSize.Height);
+            }
+
             _statusMessage = string.Format(Strings.SaveCompletedFormat, Path.GetFileName(targetPath));
             if (outputSize.UpscaleLimited)
             {
@@ -881,11 +891,14 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             SetState(EditorState.Error);
-            _statusMessage = string.Format(Strings.SaveFailedMessage, ex.Message);
+            // 保存先が分かるようにファイル名を含める（権限エラー時の調査を容易にする）。
+            _statusMessage = string.Format(
+                Strings.SaveFailedMessage,
+                $"{Path.GetFileName(targetPath)}: {ex.Message}");
             UpdateStatus();
             MessageBox.Show(
                 this,
-                string.Format(Strings.SaveFailedMessage, ex.Message),
+                _statusMessage,
                 Strings.ErrorTitle,
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
