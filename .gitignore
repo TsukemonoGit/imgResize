@@ -1,0 +1,45 @@
+# ---- Visual Studio / Rider ----
+.vs/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# ---- ビルド成果物 ----
+bin/
+obj/
+artifacts/
+publish/
+*.dll
+*.exe
+*.pdb
+*.cache
+
+# ---- NuGet ----
+*.nupkg
+*.snupkg
+packages/
+!packages/build/
+
+# ---- テスト / カバレッジ ----
+TestResults/
+coverage/
+*.coverage
+*.trx
+
+# ---- ログ / 一時ファイル ----
+*.log
+*.tmp
+*.bak
+~$*
+
+# ---- OS ----
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- ローカル設定 ----
+appsettings.Local.json
+launchSettings.local.json

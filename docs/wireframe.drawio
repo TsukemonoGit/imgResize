@@ -1,0 +1,687 @@
+<mxfile host="app.diagrams.net" modified="2026-12-07T10:30:00.000Z" agent="opencode" version="24.7.17" type="device">
+  <diagram id="page-main" name="1. メイン（編集中）">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1280" height="800" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_title" value="ImgEditor — BlogCrops（12ファイル）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=12;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_menu_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="66" width="1280" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_file" value="ファイル" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="58" y="66" width="64" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_edit" value="編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="128" y="66" width="40" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_set" value="設定" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="176" y="66" width="40" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_help" value="ヘルプ" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="224" y="66" width="52" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_tb" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="92" width="1280" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_btn_open" value="フォルダを開く" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="52" y="102" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lbl_ratio" value="比率" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="178" y="102" width="36" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_r11" value="1:1" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="218" y="102" width="38" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_r43" value="4:3" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="258" y="102" width="38" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_r32" value="3:2" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="298" y="102" width="38" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_r169" value="16:9" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=11;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="338" y="102" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_r_custom" value="カスタム" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="388" y="102" width="72" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lbl_fmt" value="形式" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="472" y="102" width="36" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_fmt" value="JPEG ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="512" y="102" width="92" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lbl_res" value="解像度" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="616" y="102" width="48" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_resmode" value="長辺 ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="668" y="102" width="96" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_resval" value="1600" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=right;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="770" y="102" width="64" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_px" value="px" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="838" y="102" width="24" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_btn_saveas" value="名前を付けて保存" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="1068" y="102" width="116" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_btn_save" value="保存" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=11;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1194" y="102" width="114" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_list_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="300" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_list_h" value="ファイル一覧（12）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;align=left;spacingLeft=10;fontSize=12;fontColor=#3C4043;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="300" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="170" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i0_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="178" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i0_n" value="IMG_0418.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="176" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i0_m" value="4000×3000・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="198" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="228" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i1_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="236" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i1_n" value="IMG_0419.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="234" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i1_m" value="4000×3000・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="256" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#D2E3FC;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="286" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i2_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="294" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i2_n" value="IMG_0421.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="104" y="292" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i2_m" value="4000×3000・編集中" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="314" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="344" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i3_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="352" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i3_n" value="IMG_0423.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="350" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i3_m" value="3000×2000・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="372" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="402" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i4_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="410" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i4_n" value="IMG_0424.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="408" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i4_m" value="3000×2000・編集済み" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="430" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i4_b" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FB8C00;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="424" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i5" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i5_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="468" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i5_n" value="IMG_0429.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="466" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i5_m" value="4032×3024・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="488" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i6" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="518" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i6_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="526" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i6_n" value="IMG_0431.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="524" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i6_m" value="4032×3024・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="546" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i7" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="576" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i7_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="584" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i7_n" value="IMG_0433.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="582" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i7_m" value="1920×1080・編集済み" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="604" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i7_b" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FB8C00;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="320" y="598" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i8" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="40" y="634" width="300" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i8_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="52" y="642" width="42" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i8_n" value="IMG_0437.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="104" y="640" width="190" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_i8_m" value="1920×1080・未編集" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="104" y="662" width="190" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#3C4043;strokeColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="980" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_photo" value="画像（ドラッグで移動 / ホイールでズーム）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B6C2CF;strokeColor=#8A97A5;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="980" height="670" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mask_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="340" y="140" width="980" height="132" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mask_b" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="340" y="677" width="980" height="133" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mask_l" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="340" y="272" width="130" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mask_r" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;opacity=55;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="272" width="130" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_frame" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#FF5C5C;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="470" y="272" width="720" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_th_v1" value="" style="line;strokeColor=#FFFFFF;opacity=40;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="710" y="272" width="0" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_th_v2" value="" style="line;strokeColor=#FFFFFF;opacity=40;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="950" y="272" width="0" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_th_h1" value="" style="line;strokeColor=#FFFFFF;opacity=40;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="407" width="720" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_th_h2" value="" style="line;strokeColor=#FFFFFF;opacity=40;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="470" y="542" width="720" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_hd1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF5C5C;" vertex="1" parent="1">
+          <mxGeometry x="465" y="267" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_hd2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF5C5C;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="267" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_hd3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF5C5C;" vertex="1" parent="1">
+          <mxGeometry x="465" y="672" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_hd4" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FF5C5C;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="672" width="10" height="10" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_frame_lbl" value="16:9 固定枠" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#202124;strokeColor=none;opacity=70;fontSize=10;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1104" y="638" width="76" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_status" value="IMG_0421.jpg    4000×3000    ズーム 128%    最終保存 19:02    |    準備完了" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=10;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="40" y="810" width="1280" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_legend" value="操作: ドラッグ＝画像移動 / ホイール＝カーソル中心ズーム / ダブルクリック＝位置・ズームのリセット / 矢印キー＝1px（Shift で 10px） / ＋・－＝ズーム&lt;br&gt;※ トリミング枠は中央固定。枠外は半透明黒マスク。画像は枠を覆うよう最小ズームでクランプ。比率は全画像共通。" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#5F6368;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="856" width="1280" height="60" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-empty" name="2. 空 / 読み込み中">
+    <mxGraphModel dx="1400" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2a_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="620" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_title" value="ImgEditor —（フォルダ未選択）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=12;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="620" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_menu" value="ファイル    編集    設定    ヘルプ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;align=left;spacingLeft=12;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="40" y="66" width="620" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_tb" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="620" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_open" value="フォルダを開く" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=11;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="52" y="96" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_r11" value="1:1" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="180" y="96" width="32" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_r43" value="4:3" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="214" y="96" width="32" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_r32" value="3:2" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="248" y="96" width="32" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_r169" value="16:9" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="282" y="96" width="38" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_fmt" value="JPEG ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="340" y="96" width="80" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_res" value="長辺 1600px" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="432" y="96" width="96" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_save" value="保存" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="96" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_list" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="180" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_list_h" value="ファイル一覧（0）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;align=left;spacingLeft=8;fontSize=11;fontColor=#3C4043;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="130" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_empty" value="画像がありません" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="180" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#3C4043;strokeColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="220" y="130" width="440" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_msg" value="フォルダを開いて&lt;br&gt;画像を選んでください" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="250" y="245" width="380" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_btn" value="フォルダを開く" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=12;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="330" width="200" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_status" value="フォルダが選択されていません" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=10;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="40" y="490" width="620" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a_cap" value="① 空（画像未読み込み）" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#202124;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="560" width="260" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="620" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_title" value="ImgEditor — BlogCrops（読み込み中）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=12;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="740" y="40" width="620" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_menu" value="ファイル    編集    設定    ヘルプ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;align=left;spacingLeft=12;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="740" y="66" width="620" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_tb" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="90" width="620" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_open" value="フォルダを開く" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="752" y="96" width="110" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_r169" value="16:9" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=11;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="880" y="96" width="44" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_fmt" value="JPEG ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="940" y="96" width="86" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_res" value="長辺 1600px" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="1042" y="96" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_save" value="保存" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=11;fontColor=#BDC1C6;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="96" width="100" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_list" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E0E0E0;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="180" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_list_h" value="ファイル一覧（12）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8F9FA;strokeColor=#E0E0E0;align=left;spacingLeft=8;fontSize=11;fontColor=#3C4043;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="130" width="180" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i0" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="740" y="154" width="180" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i0_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="748" y="161" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i0_n" value="IMG_0418.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="790" y="166" width="120" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i1" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#EEEEEE;" vertex="1" parent="1">
+          <mxGeometry x="740" y="202" width="180" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i1_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="748" y="209" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i1_n" value="IMG_0419.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="790" y="214" width="120" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i2" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#D2E3FC;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="740" y="250" width="180" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i2_t" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#C7CFD8;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="748" y="257" width="34" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_i2_n" value="IMG_0421.jpg" style="text;html=1;align=left;verticalAlign=middle;fontSize=10;fontColor=#202124;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="790" y="262" width="120" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_canvas" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#3C4043;strokeColor=#202124;" vertex="1" parent="1">
+          <mxGeometry x="920" y="130" width="440" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_photo" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#B6C2CF;strokeColor=#8A97A5;" vertex="1" parent="1">
+          <mxGeometry x="920" y="130" width="440" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_overlay" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=none;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="920" y="130" width="440" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_loading" value="読み込み中…" style="text;html=1;align=center;verticalAlign=middle;fontSize=14;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="960" y="255" width="360" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_pbg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="980" y="300" width="320" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_pfg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="980" y="300" width="110" height="8" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_pct" value="4 / 12" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#FFFFFF;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="316" width="120" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_status" value="IMG_0421.jpg を読み込み中…" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=10;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="740" y="490" width="620" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b_cap" value="② 読み込み中（進捗表示・操作は無効）" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#202124;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="740" y="560" width="360" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-settings" name="3. 設定ダイアログ">
+    <mxGraphModel dx="800" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="720" pageHeight="660" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3_bg" value="" style="rounded=6;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="560" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_title" value="設定" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#DADCE0;align=left;spacingLeft=14;fontSize=13;fontColor=#3C4043;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="40" width="560" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l_format" value="出力形式" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="86" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_format" value="JPEG ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="84" width="220" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l_quality" value="品質" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="126" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_slider_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E0E0;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="300" y="137" width="160" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_slider_fg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="300" y="137" width="144" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_knob" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#FFFFFF;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="436" y="130" width="20" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_quality_v" value="90" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="468" y="126" width="40" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l_res" value="出力解像度" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="176" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_radio1" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1A73E8;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="183" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_radio1_d" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="304" y="187" width="6" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_radio1_l" value="長辺" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="320" y="176" width="60" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_long" value="1600" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=right;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="384" y="177" width="76" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_radio2" value="" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="300" y="215" width="14" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_radio2_l" value="幅×高さ" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="320" y="208" width="80" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_w" value="1600" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=right;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="404" y="209" width="64" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_x" value="×" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="470" y="208" width="16" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_h" value="900" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#F1F3F4;strokeColor=#E0E0E0;fontSize=12;fontColor=#9AA0A6;align=right;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="488" y="209" width="64" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l_ratio" value="アスペクト比" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="250" width="120" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ratio" value="16:9 ▾" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="300" y="248" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_custom_l" value="カスタム" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="300" y="282" width="80" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_cw" value="16" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=center;" vertex="1" parent="1">
+          <mxGeometry x="384" y="283" width="56" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_colon" value=":" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="442" y="282" width="12" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ch" value="9" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;align=center;" vertex="1" parent="1">
+          <mxGeometry x="458" y="283" width="56" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_upscale" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="84" y="322" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_upscale_l" value="指定より大きい場合は拡大を許可する" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="108" y="316" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_confirm" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;" vertex="1" parent="1">
+          <mxGeometry x="84" y="352" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_confirm_k" value="✓" style="text;html=1;align=center;verticalAlign=middle;fontSize=11;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="352" width="16" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_confirm_l" value="保存先を毎回確認する" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="108" y="346" width="300" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_l_dir" value="保存先（名前を付けて保存の既定）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="386" width="320" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_dir" value="C:\Users\&lt;user&gt;\Pictures\BlogCrops" style="rounded=2;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="84" y="414" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_browse" value="参照…" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=11;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="492" y="414" width="64" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_divider" value="" style="line;strokeColor=#E0E0E0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="84" y="470" width="512" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_note" value="※ 出力解像度はアスペクト比を優先します。幅を指定すると高さが自動計算され、その欄は編集できません。&lt;br&gt;※ 拡大を許可しない場合、指定サイズより小さい元画像は拡大せずに出力します。" style="text;html=1;align=left;verticalAlign=top;fontSize=10;fontColor=#80868B;" vertex="1" parent="1">
+          <mxGeometry x="84" y="478" width="512" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_reset" value="既定に戻す" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="84" y="524" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_cancel" value="キャンセル" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="392" y="524" width="80" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_ok" value="OK" style="rounded=4;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=12;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="524" width="76" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_cap" value="設定ダイアログ（上部バー / メニューの「設定」から開く）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="60" y="614" width="460" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-state" name="4. 状態遷移">
+    <mxGraphModel dx="900" dy="560" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="s_empty" value="空&lt;br&gt;（画像未読み込み）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="170" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s_loading" value="読み込み中" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="300" y="60" width="170" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s_edit" value="編集中" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1A73E8;strokeColor=#1A73E8;fontSize=13;fontColor=#FFFFFF;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="550" y="60" width="170" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s_saving" value="保存中" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="550" y="260" width="170" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="s_error" value="エラー" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE8E6;strokeColor=#D93025;fontSize=12;fontColor=#B3261E;" vertex="1" parent="1">
+          <mxGeometry x="300" y="260" width="170" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="フォルダ指定 / 画像選択" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_empty" target="s_loading">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="読み込み成功" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_loading" target="s_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="読み込み失敗" style="endArrow=block;html=1;strokeColor=#D93025;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_loading" target="s_error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="保存実行" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_edit" target="s_saving">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="別の画像を選択" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_edit" target="s_loading">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="保存成功" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_saving" target="s_edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="保存失敗" style="endArrow=block;html=1;strokeColor=#D93025;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_saving" target="s_error">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="再試行 / 別画像を選択" style="endArrow=block;html=1;strokeColor=#5F6368;fontSize=11;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="s_error" target="s_loading">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="s_note" value="※ 編集中はキャンバス上でドラッグ / ホイールズーム / 矢印キー微調整が可能。&lt;br&gt;※ 保存中・読み込み中は編集操作を受け付けない。&lt;br&gt;※ エラーはダイアログで理由を表示し、状態は維持する。" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="700" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-menu" name="5. メニュー構成">
+    <mxGraphModel dx="1400" dy="640" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="m_bar" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9AA0A6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="80" width="1220" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_file" value="ファイル" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="140" y="80" width="80" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_edit" value="編集" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="440" y="80" width="80" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_set" value="設定" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="910" y="80" width="80" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_help" value="ヘルプ" style="text;html=1;align=center;verticalAlign=middle;fontSize=12;fontColor=#3C4043;" vertex="1" parent="1">
+          <mxGeometry x="1150" y="80" width="80" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_file_p" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="112" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f1" value="フォルダを開く" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="112" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f1k" value="Ctrl+O" style="text;html=1;align=right;verticalAlign=middle;fontSize=10;fontColor=#80868B;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="112" width="140" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f2" value="保存（上書き）" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="144" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f2k" value="Ctrl+S" style="text;html=1;align=right;verticalAlign=middle;fontSize=10;fontColor=#80868B;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="144" width="140" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f3" value="名前を付けて保存" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="176" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f3k" value="Ctrl+Shift+S" style="text;html=1;align=right;verticalAlign=middle;fontSize=10;fontColor=#80868B;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="160" y="176" width="160" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_fdiv" value="" style="line;strokeColor=#E0E0E0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="92" y="212" width="216" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f4" value="終了" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="80" y="216" width="240" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_f4k" value="Alt+F4" style="text;html=1;align=right;verticalAlign=middle;fontSize=10;fontColor=#80868B;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="216" width="140" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_edit_p" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="360" y="112" width="260" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="m_e1" value="位置とズームをリセット" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="360" y="112" width="260" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_e1k" value="Ctrl+R" style="text;html=1;align=right;verticalAlign=middle;fontSize=10;fontColor=#80868B;spacingRight=12;" vertex="1" parent="1">
+          <mxGeometry x="480" y="112" width="140" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_e2" value="比率変更 ▸" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="360" y="144" width="260" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_sub_p" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="620" y="144" width="180" height="172" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s1" value="1:1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="144" width="180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s2" value="4:3" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="176" width="180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s3" value="3:2" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="208" width="180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s4" value="16:9" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="240" width="180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_sdiv" value="" style="line;strokeColor=#E0E0E0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="632" y="272" width="156" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s5" value="カスタム W:H…" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="620" y="276" width="180" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_e2c" value="" style="endArrow=none;html=1;strokeColor=#9AA0A6;dashed=1;" edge="1" parent="1" source="m_e2" target="m_sub_p">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="m_set_p" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="860" y="112" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m_s1i" value="設定…" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="860" y="112" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_help_p" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="112" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="m_h1" value="バージョン情報" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#202124;spacingLeft=14;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="112" width="200" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="m_note" value="※ 単体画像を開く「開く」は廃止。画像の選択は左のファイル一覧から行う。&lt;br&gt;※ 「比率変更」のカスタムは W:H を入力する小ダイアログを開き、確定すると全画像に再適用する。&lt;br&gt;※ メニュー項目は 5.6 に対応。" style="text;html=1;align=left;verticalAlign=top;fontSize=12;fontColor=#5F6368;" vertex="1" parent="1">
+          <mxGeometry x="80" y="380" width="900" height="80" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
