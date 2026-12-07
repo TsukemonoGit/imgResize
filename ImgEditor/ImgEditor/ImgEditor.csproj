@@ -6,6 +6,17 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <!-- Magick.NET-Q8-x64 は AMD64 専用のため、参照アーキテクチャを合わせる。 -->
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-x64" Version="15.1.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WPF の暗黙 using には System.IO が含まれないため、明示的に追加する。 -->
+    <Using Include="System.IO" />
+  </ItemGroup>
 
 </Project>

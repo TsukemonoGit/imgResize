@@ -3,10 +3,394 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:ImgEditor"
+        xmlns:controls="clr-namespace:ImgEditor.Controls"
+        xmlns:res="clr-namespace:ImgEditor.Resources"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="{x:Static res:Strings.WindowTitleEmpty}"
+        Height="820"
+        Width="1400"
+        MinHeight="620"
+        MinWidth="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource ToolbarBackgroundBrush}"
+        Loaded="Window_Loaded"
+        Closing="Window_Closing"
+        PreviewKeyDown="Window_PreviewKeyDown">
+    <Window.Resources>
+        <Style x:Key="FileListItemStyle" TargetType="ListBoxItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd"
+                                Background="Transparent"
+                                BorderBrush="#EEEEEE"
+                                BorderThickness="0,0,0,1">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F8F9FA" />
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource SelectionBrush}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#D2E3FC" />
+                                <Setter TargetName="Bd" Property="BorderThickness" Value="0,0,0,1" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
 
-    </Grid>
+    <DockPanel>
+        <Menu DockPanel.Dock="Top"
+              Background="White"
+              BorderBrush="{StaticResource BorderBrush}"
+              BorderThickness="0,0,0,1">
+            <MenuItem Header="{x:Static res:Strings.MenuFile}">
+                <MenuItem x:Name="MenuOpenFolder"
+                          Header="{x:Static res:Strings.MenuOpenFolder}"
+                          InputGestureText="Ctrl+O"
+                          Click="OpenFolder_Click" />
+                <MenuItem x:Name="MenuSave"
+                          Header="{x:Static res:Strings.MenuSave}"
+                          InputGestureText="Ctrl+S"
+                          Click="Save_Click" />
+                <MenuItem x:Name="MenuSaveAs"
+                          Header="{x:Static res:Strings.MenuSaveAs}"
+                          InputGestureText="Ctrl+Shift+S"
+                          Click="SaveAs_Click" />
+                <Separator />
+                <MenuItem Header="{x:Static res:Strings.MenuExit}"
+                          InputGestureText="Alt+F4"
+                          Click="Exit_Click" />
+            </MenuItem>
+            <MenuItem Header="{x:Static res:Strings.MenuEdit}">
+                <MenuItem x:Name="MenuResetView"
+                          Header="{x:Static res:Strings.MenuResetView}"
+                          InputGestureText="Ctrl+R"
+                          Click="ResetView_Click" />
+                <MenuItem x:Name="MenuChangeRatio" Header="{x:Static res:Strings.MenuChangeRatio}">
+                    <MenuItem Header="1:1" Tag="1:1" Click="RatioMenuItem_Click" />
+                    <MenuItem Header="4:3" Tag="4:3" Click="RatioMenuItem_Click" />
+                    <MenuItem Header="3:2" Tag="3:2" Click="RatioMenuItem_Click" />
+                    <MenuItem Header="16:9" Tag="16:9" Click="RatioMenuItem_Click" />
+                    <Separator />
+                    <MenuItem Header="{x:Static res:Strings.MenuCustomRatio}" Click="CustomRatio_Click" />
+                </MenuItem>
+            </MenuItem>
+            <MenuItem Header="{x:Static res:Strings.MenuSettings}">
+                <MenuItem Header="{x:Static res:Strings.MenuSettingsDialog}" Click="Settings_Click" />
+            </MenuItem>
+            <MenuItem Header="{x:Static res:Strings.MenuHelp}">
+                <MenuItem Header="{x:Static res:Strings.MenuAbout}" Click="About_Click" />
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Top"
+                Background="{StaticResource ToolbarBackgroundBrush}"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="0,0,0,1"
+                Padding="12,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="OpenFolderButton"
+                            Content="{x:Static res:Strings.ToolbarOpenFolder}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            Click="OpenFolder_Click" />
+                    <Border Width="1" Background="{StaticResource BorderBrush}" Margin="4,2,12,2" />
+
+                    <TextBlock Text="{x:Static res:Strings.ToolbarRatio}" Style="{StaticResource ToolbarLabelStyle}" />
+                    <StackPanel x:Name="RatioPanel" Orientation="Horizontal" Margin="0,0,10,0">
+                        <RadioButton x:Name="Ratio1x1"
+                                     Content="1:1"
+                                     Tag="1:1"
+                                     GroupName="Ratio"
+                                     Style="{StaticResource RatioRadioStyle}"
+                                     Checked="RatioPreset_Checked" />
+                        <RadioButton x:Name="Ratio4x3"
+                                     Content="4:3"
+                                     Tag="4:3"
+                                     GroupName="Ratio"
+                                     Style="{StaticResource RatioRadioStyle}"
+                                     Checked="RatioPreset_Checked" />
+                        <RadioButton x:Name="Ratio3x2"
+                                     Content="3:2"
+                                     Tag="3:2"
+                                     GroupName="Ratio"
+                                     Style="{StaticResource RatioRadioStyle}"
+                                     Checked="RatioPreset_Checked" />
+                        <RadioButton x:Name="Ratio16x9"
+                                     Content="16:9"
+                                     Tag="16:9"
+                                     GroupName="Ratio"
+                                     Style="{StaticResource RatioRadioStyle}"
+                                     Checked="RatioPreset_Checked" />
+                        <Button x:Name="CustomRatioButton"
+                                Content="{x:Static res:Strings.ToolbarCustom}"
+                                Style="{StaticResource ToolbarButtonStyle}"
+                                Click="CustomRatio_Click"
+                                Margin="0" />
+                    </StackPanel>
+                    <Border Width="1" Background="{StaticResource BorderBrush}" Margin="2,2,12,2" />
+
+                    <TextBlock Text="{x:Static res:Strings.ToolbarFormat}" Style="{StaticResource ToolbarLabelStyle}" />
+                    <ComboBox x:Name="FormatCombo"
+                              Width="92"
+                              Height="28"
+                              Margin="0,0,10,0"
+                              VerticalContentAlignment="Center"
+                              SelectionChanged="FormatCombo_SelectionChanged" />
+                    <Border Width="1" Background="{StaticResource BorderBrush}" Margin="0,2,12,2" />
+
+                    <TextBlock Text="{x:Static res:Strings.ToolbarResolution}" Style="{StaticResource ToolbarLabelStyle}" />
+                    <ComboBox x:Name="ResolutionModeCombo"
+                              Width="96"
+                              Height="28"
+                              Margin="0,0,8,0"
+                              VerticalContentAlignment="Center"
+                              SelectionChanged="ResolutionModeCombo_SelectionChanged" />
+                    <StackPanel x:Name="LongEdgePanel" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBox x:Name="LongEdgeBox"
+                                 Width="64"
+                                 Height="28"
+                                 Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 HorizontalContentAlignment="Right"
+                                 FontSize="12"
+                                 LostFocus="LongEdgeBox_LostFocus"
+                                 KeyDown="ResolutionBox_KeyDown" />
+                        <TextBlock Text="{x:Static res:Strings.Px}" Style="{StaticResource ToolbarLabelStyle}" Margin="4,0,0,0" />
+                    </StackPanel>
+                    <StackPanel x:Name="FixedSizePanel" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                        <TextBox x:Name="FixedWidthBox"
+                                 Width="64"
+                                 Height="28"
+                                 Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 HorizontalContentAlignment="Right"
+                                 FontSize="12"
+                                 LostFocus="FixedSizeBox_LostFocus"
+                                 KeyDown="ResolutionBox_KeyDown" />
+                        <TextBlock Text="{x:Static res:Strings.TimesSymbol}" Style="{StaticResource ToolbarLabelStyle}" Margin="4,0,4,0" />
+                        <TextBox x:Name="FixedHeightBox"
+                                 Width="64"
+                                 Height="28"
+                                 Padding="6,0"
+                                 VerticalContentAlignment="Center"
+                                 HorizontalContentAlignment="Right"
+                                 FontSize="12"
+                                 IsReadOnly="True"
+                                 Background="{StaticResource PanelHeaderBrush}"
+                                 Foreground="{StaticResource TextMutedBrush}"
+                                 LostFocus="FixedSizeBox_LostFocus"
+                                 KeyDown="ResolutionBox_KeyDown" />
+                        <Button x:Name="SwapFixedButton"
+                                Content="⇄"
+                                Style="{StaticResource ToolbarButtonStyle}"
+                                MinWidth="30"
+                                Padding="6,2"
+                                Margin="6,0,0,0"
+                                ToolTip="{x:Static res:Strings.SwapDimensions}"
+                                Click="SwapFixed_Click" />
+                        <TextBlock Text="{x:Static res:Strings.Px}" Style="{StaticResource ToolbarLabelStyle}" Margin="4,0,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="SaveAsButton"
+                            Content="{x:Static res:Strings.ToolbarSaveAs}"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            Click="SaveAs_Click" />
+                    <Button x:Name="SaveButton"
+                            Content="{x:Static res:Strings.ToolbarSave}"
+                            Style="{StaticResource PrimaryButtonStyle}"
+                            MinWidth="88"
+                            Click="Save_Click"
+                            Margin="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="{StaticResource PanelHeaderBrush}"
+                BorderBrush="#DADCE0"
+                BorderThickness="0,1,0,0"
+                Padding="12,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock x:Name="StatusFile" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="    " FontSize="11" />
+                    <TextBlock x:Name="StatusSize" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="    " FontSize="11" />
+                    <TextBlock x:Name="StatusZoom" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                    <TextBlock Text="    " FontSize="11" />
+                    <TextBlock x:Name="StatusSaved" FontSize="11" Foreground="{StaticResource TextSecondaryBrush}" />
+                </StackPanel>
+                <TextBlock x:Name="StatusMessage"
+                           Grid.Column="1"
+                           FontSize="11"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis"
+                           Margin="16,0,0,0" />
+            </Grid>
+        </Border>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" MinWidth="220" />
+                <ColumnDefinition Width="4" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <Border DockPanel.Dock="Top"
+                            Background="{StaticResource PanelHeaderBrush}"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="0,0,0,1"
+                            Padding="10,6">
+                        <TextBlock x:Name="FileListHeader"
+                                   FontSize="12"
+                                   FontWeight="SemiBold"
+                                   Foreground="{StaticResource TextPrimaryBrush}" />
+                    </Border>
+                    <Grid>
+                        <ListBox x:Name="FileList"
+                                 Background="White"
+                                 BorderThickness="0"
+                                 ItemContainerStyle="{StaticResource FileListItemStyle}"
+                                 SelectionChanged="FileList_SelectionChanged"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                                 VirtualizingPanel.IsVirtualizing="True"
+                                 VirtualizingPanel.VirtualizationMode="Recycling">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="58" Background="Transparent">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="18" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <Border Grid.Column="0"
+                                                Width="42"
+                                                Height="42"
+                                                Margin="10,8,0,8"
+                                                Background="#C7CFD8"
+                                                BorderBrush="#9AA0A6"
+                                                BorderThickness="1"
+                                                ClipToBounds="True">
+                                            <Grid>
+                                                <Image Source="{Binding Thumbnail}"
+                                                       Stretch="UniformToFill"
+                                                       Loaded="Thumbnail_Loaded"
+                                                       DataContextChanged="Thumbnail_DataContextChanged" />
+                                                <TextBlock Text="!"
+                                                           FontSize="16"
+                                                           FontWeight="Bold"
+                                                           Foreground="#D93025"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center"
+                                                           ToolTip="{x:Static res:Strings.ThumbnailWarning}"
+                                                           Visibility="{Binding ThumbnailFailed, Converter={StaticResource BoolToVisibility}}" />
+                                            </Grid>
+                                        </Border>
+
+                                        <StackPanel Grid.Column="1"
+                                                    Margin="10,0,4,0"
+                                                    VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding FileName}"
+                                                       FontSize="11"
+                                                       Foreground="#202124"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding StatusText}"
+                                                       FontSize="10"
+                                                       Foreground="{StaticResource TextMutedBrush}"
+                                                       Margin="0,2,0,0" />
+                                        </StackPanel>
+
+                                        <Ellipse Grid.Column="2"
+                                                 Width="10"
+                                                 Height="10"
+                                                 Fill="{StaticResource DirtyBrush}"
+                                                 HorizontalAlignment="Center"
+                                                 VerticalAlignment="Center"
+                                                 Visibility="{Binding IsDirty, Converter={StaticResource BoolToVisibility}}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+
+                        <TextBlock x:Name="NoImagesText"
+                                   Text="{x:Static res:Strings.NoImages}"
+                                   FontSize="11"
+                                   Foreground="#9AA0A6"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   Visibility="Collapsed" />
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <GridSplitter Grid.Column="1"
+                          HorizontalAlignment="Stretch"
+                          Background="{StaticResource BorderBrush}"
+                          ResizeBehavior="PreviousAndNext"
+                          ResizeDirection="Columns" />
+
+            <Grid Grid.Column="2" Background="{StaticResource CanvasBrush}">
+                <controls:CropEditor x:Name="Crop" ViewChanged="Crop_ViewChanged" />
+
+                <Border x:Name="EmptyOverlay" Background="{StaticResource CanvasBrush}">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">
+                        <TextBlock Text="{x:Static res:Strings.EmptyPrompt}"
+                                   FontSize="14"
+                                   Foreground="#BDC1C6"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Margin="0,0,0,16" />
+                        <Button Content="{x:Static res:Strings.EmptyPromptButton}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="24,6"
+                                HorizontalAlignment="Center"
+                                Click="OpenFolder_Click" />
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="BusyOverlay"
+                        Background="#80000000"
+                        Visibility="Collapsed">
+                    <StackPanel Width="360" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <TextBlock x:Name="BusyText"
+                                   Foreground="White"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,14" />
+                        <ProgressBar IsIndeterminate="True"
+                                     Height="6"
+                                     Background="#E0E0E0"
+                                     Foreground="{StaticResource AccentBrush}"
+                                     BorderThickness="0" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </DockPanel>
 </Window>

@@ -1,0 +1,57 @@
+<Window x:Class="ImgEditor.Views.CustomRatioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:ImgEditor.Resources"
+        Title="{x:Static res:Strings.CustomRatioTitle}"
+        Width="380"
+        Height="220"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        Loaded="Window_Loaded">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="{x:Static res:Strings.CustomRatioPrompt}"
+                   FontSize="12"
+                   Foreground="{StaticResource TextPrimaryBrush}"
+                   TextWrapping="Wrap" />
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,16,0,0">
+            <TextBox x:Name="WidthBox"
+                     Width="80"
+                     Style="{StaticResource DialogTextBoxStyle}"
+                     HorizontalContentAlignment="Center" />
+            <TextBlock Text=":"
+                       FontSize="14"
+                       Foreground="{StaticResource TextSecondaryBrush}"
+                       VerticalAlignment="Center"
+                       Margin="8,0" />
+            <TextBox x:Name="HeightBox"
+                     Width="80"
+                     Style="{StaticResource DialogTextBoxStyle}"
+                     HorizontalContentAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="{x:Static res:Strings.Cancel}"
+                    Style="{StaticResource DialogButtonStyle}"
+                    IsCancel="True"
+                    Click="Cancel_Click" />
+            <Button Content="{x:Static res:Strings.Ok}"
+                    Style="{StaticResource DialogPrimaryButtonStyle}"
+                    IsDefault="True"
+                    Margin="0"
+                    Click="Ok_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

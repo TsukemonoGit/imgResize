@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppName" xml:space="preserve"><value>ImgEditor</value></data>
+  <data name="WindowTitleEmpty" xml:space="preserve"><value>ImgEditor —（フォルダ未選択）</value></data>
+  <data name="WindowTitle" xml:space="preserve"><value>ImgEditor — {0}（{1}ファイル）</value></data>
+  <data name="MenuFile" xml:space="preserve"><value>ファイル</value></data>
+  <data name="MenuEdit" xml:space="preserve"><value>編集</value></data>
+  <data name="MenuSettings" xml:space="preserve"><value>設定</value></data>
+  <data name="MenuHelp" xml:space="preserve"><value>ヘルプ</value></data>
+  <data name="MenuOpenFolder" xml:space="preserve"><value>フォルダを開く</value></data>
+  <data name="MenuSave" xml:space="preserve"><value>保存（上書き）</value></data>
+  <data name="MenuSaveAs" xml:space="preserve"><value>名前を付けて保存</value></data>
+  <data name="MenuExit" xml:space="preserve"><value>終了</value></data>
+  <data name="MenuResetView" xml:space="preserve"><value>位置とズームをリセット</value></data>
+  <data name="MenuChangeRatio" xml:space="preserve"><value>比率変更</value></data>
+  <data name="MenuCustomRatio" xml:space="preserve"><value>カスタム W:H…</value></data>
+  <data name="MenuSettingsDialog" xml:space="preserve"><value>設定…</value></data>
+  <data name="MenuAbout" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="ToolbarOpenFolder" xml:space="preserve"><value>フォルダを開く</value></data>
+  <data name="ToolbarRatio" xml:space="preserve"><value>比率</value></data>
+  <data name="ToolbarFormat" xml:space="preserve"><value>形式</value></data>
+  <data name="ToolbarResolution" xml:space="preserve"><value>解像度</value></data>
+  <data name="ToolbarSave" xml:space="preserve"><value>保存</value></data>
+  <data name="ToolbarSaveAs" xml:space="preserve"><value>名前を付けて保存</value></data>
+  <data name="ToolbarCustom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="LongEdge" xml:space="preserve"><value>長辺</value></data>
+  <data name="FixedSize" xml:space="preserve"><value>幅×高さ</value></data>
+  <data name="Px" xml:space="preserve"><value>px</value></data>
+  <data name="TimesSymbol" xml:space="preserve"><value>×</value></data>
+  <data name="EmptyPrompt" xml:space="preserve"><value>フォルダを開いて画像を選んでください</value></data>
+  <data name="EmptyPromptButton" xml:space="preserve"><value>フォルダを開く</value></data>
+  <data name="FileListHeaderFormat" xml:space="preserve"><value>ファイル一覧（{0}）</value></data>
+  <data name="NoImages" xml:space="preserve"><value>画像がありません</value></data>
+  <data name="Loading" xml:space="preserve"><value>読み込み中…</value></data>
+  <data name="LoadingFileFormat" xml:space="preserve"><value>{0} を読み込み中…</value></data>
+  <data name="Saving" xml:space="preserve"><value>保存中…</value></data>
+  <data name="SavingFileFormat" xml:space="preserve"><value>{0} を保存中…</value></data>
+  <data name="Ready" xml:space="preserve"><value>準備完了</value></data>
+  <data name="FolderNotSelected" xml:space="preserve"><value>フォルダが選択されていません</value></data>
+  <data name="Unedited" xml:space="preserve"><value>未編集</value></data>
+  <data name="Editing" xml:space="preserve"><value>編集中</value></data>
+  <data name="Edited" xml:space="preserve"><value>編集済み</value></data>
+  <data name="ZoomFormat" xml:space="preserve"><value>ズーム {0}%</value></data>
+  <data name="LastSavedFormat" xml:space="preserve"><value>最終保存 {0}</value></data>
+  <data name="SettingsTitle" xml:space="preserve"><value>設定</value></data>
+  <data name="OutputFormat" xml:space="preserve"><value>出力形式</value></data>
+  <data name="Quality" xml:space="preserve"><value>品質</value></data>
+  <data name="OutputResolution" xml:space="preserve"><value>出力解像度</value></data>
+  <data name="AspectRatioLabel" xml:space="preserve"><value>アスペクト比</value></data>
+  <data name="Custom" xml:space="preserve"><value>カスタム</value></data>
+  <data name="AllowUpscale" xml:space="preserve"><value>指定より大きい場合は拡大を許可する</value></data>
+  <data name="ConfirmSaveDirectory" xml:space="preserve"><value>保存先を毎回確認する</value></data>
+  <data name="SaveDirectoryLabel" xml:space="preserve"><value>保存先（名前を付けて保存の既定）</value></data>
+  <data name="Browse" xml:space="preserve"><value>参照…</value></data>
+  <data name="ResetToDefaults" xml:space="preserve"><value>既定に戻す</value></data>
+  <data name="Cancel" xml:space="preserve"><value>キャンセル</value></data>
+  <data name="Ok" xml:space="preserve"><value>OK</value></data>
+  <data name="SettingsNote" xml:space="preserve"><value>※ 出力解像度はアスペクト比を優先します。幅を指定すると高さが自動計算され、その欄は編集できません。&#10;※ 拡大を許可しない場合、指定サイズより小さい元画像は拡大せずに出力します。</value></data>
+  <data name="CustomRatioTitle" xml:space="preserve"><value>カスタム比率</value></data>
+  <data name="CustomRatioPrompt" xml:space="preserve"><value>比率を W:H で入力してください（0より大きい数値）。</value></data>
+  <data name="WidthLabel" xml:space="preserve"><value>幅</value></data>
+  <data name="HeightLabel" xml:space="preserve"><value>高さ</value></data>
+  <data name="InvalidInputTitle" xml:space="preserve"><value>入力エラー</value></data>
+  <data name="InvalidNumberMessage" xml:space="preserve"><value>0より大きい数値を入力してください。</value></data>
+  <data name="InvalidRatioMessage" xml:space="preserve"><value>0より大きい比率を入力してください。</value></data>
+  <data name="InvalidResolutionMessage" xml:space="preserve"><value>解像度は1以上の整数で入力してください。</value></data>
+  <data name="AboutTitle" xml:space="preserve"><value>バージョン情報</value></data>
+  <data name="AboutVersionFormat" xml:space="preserve"><value>バージョン {0}</value></data>
+  <data name="AboutDescription" xml:space="preserve"><value>ブログ用画像のトリミングツール</value></data>
+  <data name="AboutLicense" xml:space="preserve"><value>ライセンス: MIT / Magick.NET (ImageMagick License)</value></data>
+  <data name="Close" xml:space="preserve"><value>閉じる</value></data>
+  <data name="ConfirmSwitchFolderTitle" xml:space="preserve"><value>確認</value></data>
+  <data name="ConfirmSwitchFolderMessage" xml:space="preserve"><value>未保存の変更があります。フォルダを切り替えると位置とズームは破棄されます。続行しますか？</value></data>
+  <data name="ErrorTitle" xml:space="preserve"><value>エラー</value></data>
+  <data name="LoadFailedMessage" xml:space="preserve"><value>画像を読み込めませんでした。&#10;{0}</value></data>
+  <data name="SaveFailedMessage" xml:space="preserve"><value>保存に失敗しました。&#10;{0}</value></data>
+  <data name="FolderOpenFailed" xml:space="preserve"><value>フォルダを開けませんでした。&#10;{0}</value></data>
+  <data name="NoImagesInFolder" xml:space="preserve"><value>対応する画像ファイルがありません。</value></data>
+  <data name="UpscaleLimitedMessage" xml:space="preserve"><value>指定サイズが元画像より大きいため、元サイズで出力しました。</value></data>
+  <data name="SaveCompletedFormat" xml:space="preserve"><value>保存しました: {0}</value></data>
+  <data name="FileFilterJpeg" xml:space="preserve"><value>JPEG 画像 (*.jpg;*.jpeg)|*.jpg;*.jpeg</value></data>
+  <data name="FileFilterPng" xml:space="preserve"><value>PNG 画像 (*.png)|*.png</value></data>
+  <data name="FileFilterWebp" xml:space="preserve"><value>WebP 画像 (*.webp)|*.webp</value></data>
+  <data name="SaveAsDialogTitle" xml:space="preserve"><value>名前を付けて保存</value></data>
+  <data name="SelectFolderTitle" xml:space="preserve"><value>作業フォルダを選択</value></data>
+  <data name="SelectSaveDirectoryTitle" xml:space="preserve"><value>保存先フォルダを選択</value></data>
+  <data name="RatioChanged" xml:space="preserve"><value>比率を変更しました。</value></data>
+  <data name="SettingsSaveFailedFormat" xml:space="preserve"><value>設定を保存できませんでした: {0}</value></data>
+  <data name="CannotSaveWhileBusy" xml:space="preserve"><value>読み込み中または保存中のため実行できません。</value></data>
+  <data name="NoImageSelected" xml:space="preserve"><value>画像が選択されていません。</value></data>
+  <data name="ThumbnailWarning" xml:space="preserve"><value>サムネイルを読み込めません</value></data>
+  <data name="SwapDimensions" xml:space="preserve"><value>幅と高さの基準を入れ替える</value></data>
+  <data name="OutputFormatJpeg" xml:space="preserve"><value>JPEG</value></data>
+  <data name="OutputFormatPng" xml:space="preserve"><value>PNG</value></data>
+  <data name="OutputFormatWebp" xml:space="preserve"><value>WebP</value></data>
+  <data name="ResolutionLongEdge" xml:space="preserve"><value>長辺</value></data>
+  <data name="ResolutionFixedSize" xml:space="preserve"><value>幅×高さ</value></data>
+  <data name="FrameLabelFormat" xml:space="preserve"><value>{0} 固定枠</value></data>
+</root>
