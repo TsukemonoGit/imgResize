@@ -49,4 +49,36 @@ public class AspectRatioTests
         Assert.NotNull(ratio);
         Assert.Equal(16d / 9d, ratio!.Value, 10);
     }
+
+    [Theory]
+    [InlineData(1.5d, "1.5:1")]
+    [InlineData(0.75d, "0.75:1")]
+    [InlineData(16d / 9d, "1.778:1")]
+    public void FromValue_PreservesValueAndFormatsForDisplay(double value, string expected)
+    {
+        var ratio = AspectRatio.FromValue(value);
+
+        Assert.Equal(value, ratio.Value, 10);
+        Assert.Equal(expected, ratio.ToString());
+    }
+
+    [Fact]
+    public void FromValue_UsesPresetEqualityForExactRatio()
+    {
+        Assert.True(AspectRatio.FromValue(16d / 9d).IsPreset);
+        Assert.False(AspectRatio.FromValue(1.6d).IsPreset);
+    }
+
+    [Theory]
+    [InlineData(0d)]
+    [InlineData(-1d)]
+    [InlineData(double.NaN)]
+    [InlineData(double.PositiveInfinity)]
+    public void FromValue_FallsBackToOneToOneForInvalidValue(double value)
+    {
+        var ratio = AspectRatio.FromValue(value);
+
+        Assert.Equal(1d, ratio.Value);
+        Assert.True(ratio.IsPreset);
+    }
 }

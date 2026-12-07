@@ -39,6 +39,17 @@ public sealed class AspectRatio : IEquatable<AspectRatio>
 
     public AspectRatio Clone() => new(Width, Height);
 
+    /// <summary>
+    /// 比率値（幅 / 高さ）から W:H を作る。四隅ドラッグの結果を設定へ反映するときに使う。
+    /// 高さを 1 に固定することで、値の精度を保ったまま表示だけを丸める。
+    /// </summary>
+    public static AspectRatio FromValue(double value)
+    {
+        return IsFinitePositive(value)
+            ? new AspectRatio(value, 1d)
+            : new AspectRatio(1d, 1d);
+    }
+
     public bool Equals(AspectRatio? other)
     {
         if (other is null || !IsValid || !other.IsValid)

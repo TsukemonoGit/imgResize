@@ -15,6 +15,22 @@ public sealed class CropEditor : FrameworkElement
     private const double MaxZoom = 10d;
     private const double ZoomStep = 1.1d;
 
+    // 四隅ドラッグで比率を変えるときの下限・上限。
+    // 極端な比率になると枠が線状になり操作できなくなるため、実用範囲に収める。
+    private const double MinFrameHalfSize = 8d;
+    private const double MinAspectRatio = 0.1d;
+    private const double MaxAspectRatio = 10d;
+    private const double HandleHitSize = 16d;
+
+    private enum ResizeHandle
+    {
+        None,
+        TopLeft,
+        TopRight,
+        BottomLeft,
+        BottomRight,
+    }
+
     public static readonly DependencyProperty SourceProperty = DependencyProperty.Register(
         nameof(Source),
         typeof(ImageSource),
@@ -34,6 +50,11 @@ public sealed class CropEditor : FrameworkElement
     private Point _lastMousePosition;
     private bool _suppressViewChanged;
 
+    private ResizeHandle _resizeHandle;
+    private Point _resizeStartPosition;
+    private double _resizeStartHalfWidth;
+    private double _resizeStartHalfHeight;
+
     public CropEditor()
     {
         Focusable = true;
@@ -44,6 +65,12 @@ public sealed class CropEditor : FrameworkElement
 
     /// <summary>画像の位置・ズームがユーザー操作で変化したときに発生する。</summary>
     public event EventHandler? ViewChanged;
+
+    /// <summary>四隅ドラッグ中に比率（幅 / 高さ）が変化したときに発生する。</summary>
+    public event EventHandler<double>? RatioChanged;
+
+    /// <summary>四隅ドラッグが終了したときに発生する。設定の保存など、確定処理に使う。</summary>
+    public event EventHandler? RatioChangeCompleted;
 
     public ImageSource? Source
     {
@@ -58,6 +85,12 @@ public sealed class CropEditor : FrameworkElement
     }
 
     public string FrameLabel { get; set; } = string.Empty;
+
+    /// <summary>
+    /// カスタム比率を選択しているときだけ true にする。
+    /// プリセット比率では四隅ドラッグを無効にし、比率の意図しない変更を防ぐ。
+    /// </summary>
+    public bool IsRatioAdjustable { get; set; }
 
     public double Zoom => _zoom;
 
@@ -212,13 +245,23 @@ public sealed class CropEditor : FrameworkElement
 
         if (e.ClickCount == 2)
         {
+            CancelResize();
             ResetView();
             e.Handled = true;
             return;
         }
 
+        var position = e.GetPosition(this);
+        var handle = HitTestHandle(position);
+        if (handle != ResizeHandle.None)
+        {
+            StartResize(handle, position);
+            e.Handled = true;
+            return;
+        }
+
         _dragging = true;
-        _lastMousePosition = e.GetPosition(this);
+        _lastMousePosition = position;
         CaptureMouse();
         Cursor = Cursors.SizeAll;
         e.Handled = true;
@@ -227,21 +270,47 @@ public sealed class CropEditor : FrameworkElement
     protected override void OnMouseMove(MouseEventArgs e)
     {
         base.OnMouseMove(e);
-        if (!_dragging || !IsMouseCaptured)
+
+        if (_resizeHandle != ResizeHandle.None && IsMouseCaptured)
         {
+            UpdateResize(e.GetPosition(this));
+            e.Handled = true;
             return;
         }
 
-        var position = e.GetPosition(this);
-        var delta = position - _lastMousePosition;
-        _lastMousePosition = position;
-        PanByScreen(delta.X, delta.Y);
-        e.Handled = true;
+        if (_dragging && IsMouseCaptured)
+        {
+            var position = e.GetPosition(this);
+            var delta = position - _lastMousePosition;
+            _lastMousePosition = position;
+            PanByScreen(delta.X, delta.Y);
+            e.Handled = true;
+            return;
+        }
+
+        UpdateCursor(e.GetPosition(this));
     }
 
     protected override void OnMouseLeftButtonUp(MouseButtonEventArgs e)
     {
         base.OnMouseLeftButtonUp(e);
+
+        if (_resizeHandle != ResizeHandle.None)
+        {
+            // 先にハンドルを解除し、ReleaseMouseCapture 経由の OnLostMouseCapture で
+            // RatioChangeCompleted が二重に発生しないようにする。
+            _resizeHandle = ResizeHandle.None;
+            if (IsMouseCaptured)
+            {
+                ReleaseMouseCapture();
+            }
+
+            Cursor = Cursors.Hand;
+            RatioChangeCompleted?.Invoke(this, EventArgs.Empty);
+            e.Handled = true;
+            return;
+        }
+
         if (!_dragging)
         {
             return;
@@ -256,6 +325,14 @@ public sealed class CropEditor : FrameworkElement
     protected override void OnLostMouseCapture(MouseEventArgs e)
     {
         base.OnLostMouseCapture(e);
+
+        if (_resizeHandle != ResizeHandle.None)
+        {
+            _resizeHandle = ResizeHandle.None;
+            Cursor = Cursors.Hand;
+            RatioChangeCompleted?.Invoke(this, EventArgs.Empty);
+        }
+
         _dragging = false;
         Cursor = Cursors.Hand;
     }
@@ -317,6 +394,125 @@ public sealed class CropEditor : FrameworkElement
     private static void OnVisualPropertyChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
     {
         ((CropEditor)d).InvalidateVisual();
+    }
+
+    private void StartResize(ResizeHandle handle, Point position)
+    {
+        var frame = GetFrameRect();
+        _resizeHandle = handle;
+        _resizeStartPosition = position;
+        _resizeStartHalfWidth = Math.Max(MinFrameHalfSize, frame.Width / 2d);
+        _resizeStartHalfHeight = Math.Max(MinFrameHalfSize, frame.Height / 2d);
+        _dragging = false;
+
+        if (!CaptureMouse())
+        {
+            // マウスキャプチャに失敗した場合はドラッグを開始しない。
+            _resizeHandle = ResizeHandle.None;
+            Cursor = Cursors.Hand;
+            return;
+        }
+
+        Cursor = GetResizeCursor(handle);
+    }
+
+    private void UpdateResize(Point position)
+    {
+        var delta = position - _resizeStartPosition;
+
+        // 掴んだ角から外向きの移動量を正とする。左右・上下で符号が反転する。
+        var widthDelta = _resizeHandle is ResizeHandle.TopLeft or ResizeHandle.BottomLeft
+            ? -delta.X
+            : delta.X;
+        var heightDelta = _resizeHandle is ResizeHandle.TopLeft or ResizeHandle.TopRight
+            ? -delta.Y
+            : delta.Y;
+
+        var halfWidth = Math.Max(MinFrameHalfSize, _resizeStartHalfWidth + widthDelta);
+        var halfHeight = Math.Max(MinFrameHalfSize, _resizeStartHalfHeight + heightDelta);
+        var ratio = Math.Clamp(halfWidth / halfHeight, MinAspectRatio, MaxAspectRatio);
+
+        if (!double.IsFinite(ratio) || Math.Abs(ratio - AspectRatio) < 1e-6)
+        {
+            return;
+        }
+
+        // 枠サイズは比率から自動計算されるため、ここでは比率だけを更新する。
+        AspectRatio = ratio;
+        RatioChanged?.Invoke(this, ratio);
+    }
+
+    private void CancelResize()
+    {
+        if (_resizeHandle == ResizeHandle.None)
+        {
+            return;
+        }
+
+        _resizeHandle = ResizeHandle.None;
+        if (IsMouseCaptured)
+        {
+            ReleaseMouseCapture();
+        }
+
+        Cursor = Cursors.Hand;
+    }
+
+    private ResizeHandle HitTestHandle(Point position)
+    {
+        if (!IsRatioAdjustable || Source is null)
+        {
+            return ResizeHandle.None;
+        }
+
+        var frame = GetFrameRect();
+        if (frame.IsEmpty)
+        {
+            return ResizeHandle.None;
+        }
+
+        var half = HandleHitSize / 2d;
+        if (IsNear(position, frame.Left, frame.Top, half))
+        {
+            return ResizeHandle.TopLeft;
+        }
+
+        if (IsNear(position, frame.Right, frame.Top, half))
+        {
+            return ResizeHandle.TopRight;
+        }
+
+        if (IsNear(position, frame.Left, frame.Bottom, half))
+        {
+            return ResizeHandle.BottomLeft;
+        }
+
+        if (IsNear(position, frame.Right, frame.Bottom, half))
+        {
+            return ResizeHandle.BottomRight;
+        }
+
+        return ResizeHandle.None;
+    }
+
+    private void UpdateCursor(Point position)
+    {
+        Cursor = GetResizeCursor(HitTestHandle(position));
+    }
+
+    private static Cursor GetResizeCursor(ResizeHandle handle)
+    {
+        return handle switch
+        {
+            ResizeHandle.TopLeft or ResizeHandle.BottomRight => Cursors.SizeNWSE,
+            ResizeHandle.TopRight or ResizeHandle.BottomLeft => Cursors.SizeNESW,
+            _ => Cursors.Hand,
+        };
+    }
+
+    private static bool IsNear(Point position, double x, double y, double half)
+    {
+        return Math.Abs(position.X - x) <= half && Math.Abs(position.Y - y) <= half;
     }
 
     private Rect GetFrameRect()

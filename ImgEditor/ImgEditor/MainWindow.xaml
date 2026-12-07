@@ -346,7 +346,10 @@
                           ResizeDirection="Columns" />
 
             <Grid Grid.Column="2" Background="{StaticResource CanvasBrush}">
-                <controls:CropEditor x:Name="Crop" ViewChanged="Crop_ViewChanged" />
+                <controls:CropEditor x:Name="Crop"
+                                     ViewChanged="Crop_ViewChanged"
+                                     RatioChanged="Crop_RatioChanged"
+                                     RatioChangeCompleted="Crop_RatioChangeCompleted" />
 
                 <Border x:Name="EmptyOverlay" Background="{StaticResource CanvasBrush}">
                     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="420">

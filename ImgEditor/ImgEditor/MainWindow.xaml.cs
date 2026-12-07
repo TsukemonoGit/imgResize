@@ -67,8 +67,7 @@ public partial class MainWindow : Window
             SelectComboByTag(ResolutionModeCombo, _settings.Output.Mode);
             UpdateResolutionFields();
             UpdateRatioButtonsCore();
-            Crop.AspectRatio = _settings.Ratio.Value;
-            Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, _settings.Ratio);
+            ApplyCropRatio();
         }
         finally
         {
@@ -98,13 +97,23 @@ public partial class MainWindow : Window
             SelectComboByTag(ResolutionModeCombo, _settings.Output.Mode);
             UpdateResolutionFields();
             UpdateRatioButtonsCore();
-            Crop.AspectRatio = _settings.Ratio.Value;
-            Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, _settings.Ratio);
+            ApplyCropRatio();
         }
         finally
         {
             _suppressEvents = previous;
         }
+    }
+
+    /// <summary>
+    /// 現在の比率設定をトリミング枠へ反映する。
+    /// カスタム比率のときだけ四隅ドラッグを許可し、プリセットでは固定のままにする。
+    /// </summary>
+    private void ApplyCropRatio()
+    {
+        Crop.AspectRatio = _settings.Ratio.Value;
+        Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, _settings.Ratio);
+        Crop.IsRatioAdjustable = !_settings.Ratio.IsPreset;
     }
 
     private void UpdateResolutionFields()
@@ -468,8 +477,7 @@ public partial class MainWindow : Window
             item.Thumbnail ??= loaded.Thumbnail;
             item.ThumbnailFailed = false;
 
-            Crop.AspectRatio = _settings.Ratio.Value;
-            Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, _settings.Ratio);
+            ApplyCropRatio();
             Crop.Source = loaded.Preview;
             Crop.SetViewState(item.ViewState.Zoom, item.ViewState.CenterX, item.ViewState.CenterY);
 
@@ -589,6 +597,38 @@ public partial class MainWindow : Window
         UpdateStatus();
     }
 
+    private void Crop_RatioChanged(object? sender, double ratio)
+    {
+        var aspect = AspectRatio.FromValue(ratio);
+        if (!aspect.IsValid)
+        {
+            return;
+        }
+
+        _settings.Ratio = aspect;
+        Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, aspect);
+        Crop.IsRatioAdjustable = !aspect.IsPreset;
+
+        // 比率は全画像共通のため、ドラッグ中でも全件を未保存として扱う。
+        foreach (var item in _items)
+        {
+            item.IsDirty = true;
+        }
+
+        UpdateRatioButtonsCore();
+        _statusMessage = Strings.RatioChanged;
+        UpdateStatus();
+    }
+
+    private void Crop_RatioChangeCompleted(object? sender, EventArgs e)
+    {
+        // ドラッグ中は保存処理を遅延し、終了時にまとめて確定・永続化する。
+        _settings.Output.Normalize(_settings.Ratio);
+        UpdateResolutionFields();
+        SaveSettings();
+        UpdateStatus();
+    }
+
     private void ResetView_Click(object sender, RoutedEventArgs e)
     {
         if (_currentImage is null || _currentItem is null)
@@ -643,8 +683,7 @@ public partial class MainWindow : Window
 
         _settings.Ratio = ratio.Clone();
         _settings.Output.Normalize(ratio);
-        Crop.AspectRatio = ratio.Value;
-        Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, ratio);
+        ApplyCropRatio();
 
         foreach (var item in _items)
         {
