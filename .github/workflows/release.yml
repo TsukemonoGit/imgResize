@@ -5,7 +5,7 @@ on:
   push:
     tags:
       - "v*"
-
+  workflow_dispatch:
 # Release 作成に書き込み権限が必要。
 permissions:
   contents: write
