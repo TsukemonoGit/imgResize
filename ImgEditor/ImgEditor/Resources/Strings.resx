@@ -154,4 +154,8 @@
   <data name="ResolutionLongEdge" xml:space="preserve"><value>長辺</value></data>
   <data name="ResolutionFixedSize" xml:space="preserve"><value>幅×高さ</value></data>
   <data name="FrameLabelFormat" xml:space="preserve"><value>{0} 固定枠</value></data>
+  <data name="CurrentRatioFormat" xml:space="preserve"><value>現在: {0}</value></data>
+  <data name="ToolbarCustomRatioInput" xml:space="preserve"><value>W:H…</value></data>
+  <data name="CustomRatioEditTooltip" xml:space="preserve"><value>カスタム比率を W:H で入力</value></data>
+  <data name="CustomModeEntered" xml:space="preserve"><value>カスタム比率モードに切り替えました。枠の四隅をドラッグして比率を調整できます。</value></data>
 </root>

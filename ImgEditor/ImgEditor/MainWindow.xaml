@@ -10,7 +10,7 @@
         Height="820"
         Width="1400"
         MinHeight="620"
-        MinWidth="1100"
+        MinWidth="1200"
         WindowStartupLocation="CenterScreen"
         Background="{StaticResource ToolbarBackgroundBrush}"
         Loaded="Window_Loaded"
@@ -79,7 +79,7 @@
                     <MenuItem Header="3:2" Tag="3:2" Click="RatioMenuItem_Click" />
                     <MenuItem Header="16:9" Tag="16:9" Click="RatioMenuItem_Click" />
                     <Separator />
-                    <MenuItem Header="{x:Static res:Strings.MenuCustomRatio}" Click="CustomRatio_Click" />
+                    <MenuItem Header="{x:Static res:Strings.MenuCustomRatio}" Click="CustomRatioInput_Click" />
                 </MenuItem>
             </MenuItem>
             <MenuItem Header="{x:Static res:Strings.MenuSettings}">
@@ -139,7 +139,19 @@
                                 Style="{StaticResource ToolbarButtonStyle}"
                                 Click="CustomRatio_Click"
                                 Margin="0" />
+                        <Button x:Name="CustomRatioInputButton"
+                                Content="{x:Static res:Strings.ToolbarCustomRatioInput}"
+                                Style="{StaticResource ToolbarButtonStyle}"
+                                Click="CustomRatioInput_Click"
+                                ToolTip="{x:Static res:Strings.CustomRatioEditTooltip}"
+                                Margin="4,0,0,0" />
                     </StackPanel>
+                    <TextBlock x:Name="CurrentRatioText"
+                               Style="{StaticResource ToolbarLabelStyle}"
+                               Foreground="{StaticResource TextPrimaryBrush}"
+                               FontSize="12"
+                               FontWeight="SemiBold"
+                               Margin="0,0,10,0" />
                     <Border Width="1" Background="{StaticResource BorderBrush}" Margin="2,2,12,2" />
 
                     <TextBlock Text="{x:Static res:Strings.ToolbarFormat}" Style="{StaticResource ToolbarLabelStyle}" />

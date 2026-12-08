@@ -34,6 +34,7 @@ public partial class MainWindow : Window
     private bool _suppressEvents = true;
     private bool _suppressSelection;
     private bool _primaryIsWidth = true;
+    private bool _isCustomRatio;
 
     public MainWindow()
     {
@@ -65,6 +66,7 @@ public partial class MainWindow : Window
 
             SelectComboByTag(FormatCombo, _settings.Output.Format);
             SelectComboByTag(ResolutionModeCombo, _settings.Output.Mode);
+            _isCustomRatio = !_settings.Ratio.IsPreset;
             UpdateResolutionFields();
             UpdateRatioButtonsCore();
             ApplyCropRatio();
@@ -113,7 +115,7 @@ public partial class MainWindow : Window
     {
         Crop.AspectRatio = _settings.Ratio.Value;
         Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, _settings.Ratio);
-        Crop.IsRatioAdjustable = !_settings.Ratio.IsPreset;
+        Crop.IsRatioAdjustable = _isCustomRatio;
     }
 
     private void UpdateResolutionFields()
@@ -150,13 +152,13 @@ public partial class MainWindow : Window
         try
         {
             var ratio = _settings.Ratio;
-            Ratio1x1.IsChecked = ratio.Equals(new AspectRatio(1, 1));
-            Ratio4x3.IsChecked = ratio.Equals(new AspectRatio(4, 3));
-            Ratio3x2.IsChecked = ratio.Equals(new AspectRatio(3, 2));
-            Ratio16x9.IsChecked = ratio.Equals(new AspectRatio(16, 9));
+            var presetMode = !_isCustomRatio;
+            Ratio1x1.IsChecked = presetMode && ratio.Equals(new AspectRatio(1, 1));
+            Ratio4x3.IsChecked = presetMode && ratio.Equals(new AspectRatio(4, 3));
+            Ratio3x2.IsChecked = presetMode && ratio.Equals(new AspectRatio(3, 2));
+            Ratio16x9.IsChecked = presetMode && ratio.Equals(new AspectRatio(16, 9));
 
-            var custom = !(Ratio1x1.IsChecked == true || Ratio4x3.IsChecked == true
-                           || Ratio3x2.IsChecked == true || Ratio16x9.IsChecked == true);
+            var custom = _isCustomRatio;
             if (custom)
             {
                 CustomRatioButton.Background = (Brush)FindResource("AccentBrush");
@@ -171,6 +173,8 @@ public partial class MainWindow : Window
                 CustomRatioButton.Foreground = (Brush)FindResource("TextPrimaryBrush");
                 CustomRatioButton.FontWeight = FontWeights.Normal;
             }
+
+            CurrentRatioText.Text = string.Format(Strings.CurrentRatioFormat, ratio);
         }
         finally
         {
@@ -606,8 +610,9 @@ public partial class MainWindow : Window
         }
 
         _settings.Ratio = aspect;
+        _isCustomRatio = true;
         Crop.FrameLabel = string.Format(Strings.FrameLabelFormat, aspect);
-        Crop.IsRatioAdjustable = !aspect.IsPreset;
+        Crop.IsRatioAdjustable = true;
 
         // 比率は全画像共通のため、ドラッグ中でも全件を未保存として扱う。
         foreach (var item in _items)
@@ -649,7 +654,7 @@ public partial class MainWindow : Window
 
         if (sender is RadioButton { Tag: string tag } && AspectRatio.TryParse(tag, out var ratio) && ratio is not null)
         {
-            ApplyRatio(ratio, markDirty: true);
+            ApplyRatio(ratio, markDirty: true, isCustom: false);
         }
     }
 
@@ -657,16 +662,38 @@ public partial class MainWindow : Window
     {
         if (sender is MenuItem { Tag: string tag } && AspectRatio.TryParse(tag, out var ratio) && ratio is not null)
         {
-            ApplyRatio(ratio, markDirty: true);
+            ApplyRatio(ratio, markDirty: true, isCustom: false);
         }
     }
 
+    /// <summary>
+    /// ツールバーの「カスタム」ボタン。ダイアログは開かず、現在の比率のままカスタムモードへ入る。
+    /// 具体的な W:H を入力したい場合は隣の「W:H…」ボタンまたは編集メニューを使う。
+    /// </summary>
     private void CustomRatio_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isCustomRatio)
+        {
+            // すでにカスタムモードの場合は現在の比率を維持する。
+            UpdateRatioButtonsCore();
+            return;
+        }
+
+        _isCustomRatio = true;
+        ApplyCropRatio();
+        UpdateRatioButtonsCore();
+        SaveSettings();
+        _statusMessage = Strings.CustomModeEntered;
+        UpdateStatus();
+    }
+
+    /// <summary>W:H を直接入力してカスタム比率を確定する。</summary>
+    private void CustomRatioInput_Click(object sender, RoutedEventArgs e)
     {
         var dialog = new CustomRatioWindow(_settings.Ratio) { Owner = this };
         if (dialog.ShowDialog() == true && dialog.Result is not null)
         {
-            ApplyRatio(dialog.Result, markDirty: true);
+            ApplyRatio(dialog.Result, markDirty: true, isCustom: true);
         }
         else
         {
@@ -674,13 +701,14 @@ public partial class MainWindow : Window
         }
     }
 
-    private void ApplyRatio(AspectRatio ratio, bool markDirty)
+    private void ApplyRatio(AspectRatio ratio, bool markDirty, bool isCustom)
     {
         if (!ratio.IsValid)
         {
             return;
         }
 
+        _isCustomRatio = isCustom;
         _settings.Ratio = ratio.Clone();
         _settings.Output.Normalize(ratio);
         ApplyCropRatio();
@@ -1024,7 +1052,7 @@ public partial class MainWindow : Window
         UpdateToolbarFromSettings();
         if (ratioChanged)
         {
-            ApplyRatio(_settings.Ratio, markDirty: true);
+            ApplyRatio(_settings.Ratio, markDirty: true, isCustom: !_settings.Ratio.IsPreset);
         }
         else
         {

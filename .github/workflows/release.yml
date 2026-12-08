@@ -1,0 +1,74 @@
+name: Release
+
+# v1.2.3 のようなタグを push すると Release を作成する。
+on:
+  push:
+    tags:
+      - "v*"
+
+# Release 作成に書き込み権限が必要。
+permissions:
+  contents: write
+
+# 同じタグに対して二重にリリースしないよう直列化する。
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore ImgEditor/ImgEditor.slnx
+
+      - name: Build
+        run: dotnet build ImgEditor/ImgEditor.slnx --configuration Release --no-restore
+
+      # リリース前にテストを通す。失敗時はここで停止し Release を作らない。
+      - name: Test
+        run: dotnet test ImgEditor/ImgEditor.slnx --configuration Release --no-build
+
+      # タグ名から "v" を除いた値をアセンブリのバージョンに反映する。
+      # 自包含 (win-x64) で出力し、.NET ランタイム未導入の環境でも起動できるようにする。
+      - name: Publish
+        shell: pwsh
+        run: |
+          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          dotnet publish ImgEditor/ImgEditor/ImgEditor.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            --output publish `
+            -p:Version=$version `
+            -p:ContinuousIntegrationBuild=true `
+            -p:DebugType=none
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # 配布用にフォルダ内容を zip へまとめる。
+      - name: Create archive
+        shell: pwsh
+        run: |
+          $name = "ImgEditor-$env:GITHUB_REF_NAME-win-x64"
+          Compress-Archive -Path publish/* -DestinationPath "$name.zip"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      # タグ名を含む Release を自動作成し、zip を添付する。
+      # ハイフンを含むタグ (例: v1.0.0-beta.1) はプレリリース扱いにする。
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ImgEditor-${{ github.ref_name }}-win-x64.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          draft: false

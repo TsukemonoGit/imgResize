@@ -111,4 +111,8 @@ public static class Strings
     public static string ResolutionLongEdge => Get(nameof(ResolutionLongEdge));
     public static string ResolutionFixedSize => Get(nameof(ResolutionFixedSize));
     public static string FrameLabelFormat => Get(nameof(FrameLabelFormat));
+    public static string CurrentRatioFormat => Get(nameof(CurrentRatioFormat));
+    public static string ToolbarCustomRatioInput => Get(nameof(ToolbarCustomRatioInput));
+    public static string CustomRatioEditTooltip => Get(nameof(CustomRatioEditTooltip));
+    public static string CustomModeEntered => Get(nameof(CustomModeEntered));
 }
