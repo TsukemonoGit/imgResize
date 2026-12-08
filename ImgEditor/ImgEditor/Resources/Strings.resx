@@ -70,6 +70,8 @@
   <data name="MenuSaveAs" xml:space="preserve"><value>名前を付けて保存</value></data>
   <data name="MenuExit" xml:space="preserve"><value>終了</value></data>
   <data name="MenuResetView" xml:space="preserve"><value>位置とズームをリセット</value></data>
+  <data name="MenuRotateLeft" xml:space="preserve"><value>左に90°回転</value></data>
+  <data name="MenuRotateRight" xml:space="preserve"><value>右に90°回転</value></data>
   <data name="MenuChangeRatio" xml:space="preserve"><value>比率変更</value></data>
   <data name="MenuCustomRatio" xml:space="preserve"><value>カスタム W:H…</value></data>
   <data name="MenuSettingsDialog" xml:space="preserve"><value>設定…</value></data>
@@ -78,6 +80,9 @@
   <data name="ToolbarRatio" xml:space="preserve"><value>比率</value></data>
   <data name="ToolbarFormat" xml:space="preserve"><value>形式</value></data>
   <data name="ToolbarResolution" xml:space="preserve"><value>解像度</value></data>
+  <data name="ToolbarRotate" xml:space="preserve"><value>回転</value></data>
+  <data name="RotateLeftTip" xml:space="preserve"><value>左に90°回転</value></data>
+  <data name="RotateRightTip" xml:space="preserve"><value>右に90°回転</value></data>
   <data name="ToolbarSave" xml:space="preserve"><value>保存</value></data>
   <data name="ToolbarSaveAs" xml:space="preserve"><value>名前を付けて保存</value></data>
   <data name="ToolbarCustom" xml:space="preserve"><value>カスタム</value></data>
@@ -131,6 +136,8 @@
   <data name="ConfirmSwitchFolderMessage" xml:space="preserve"><value>未保存の変更があります。フォルダを切り替えると位置とズームは破棄されます。続行しますか？</value></data>
   <data name="ErrorTitle" xml:space="preserve"><value>エラー</value></data>
   <data name="LoadFailedMessage" xml:space="preserve"><value>画像を読み込めませんでした。&#10;{0}</value></data>
+  <data name="RotateFailedMessage" xml:space="preserve"><value>画像を回転できませんでした。&#10;{0}</value></data>
+  <data name="RotatingFileFormat" xml:space="preserve"><value>{0} を回転中…</value></data>
   <data name="SaveFailedMessage" xml:space="preserve"><value>保存に失敗しました。&#10;{0}</value></data>
   <data name="FolderOpenFailed" xml:space="preserve"><value>フォルダを開けませんでした。&#10;{0}</value></data>
   <data name="NoImagesInFolder" xml:space="preserve"><value>対応する画像ファイルがありません。</value></data>

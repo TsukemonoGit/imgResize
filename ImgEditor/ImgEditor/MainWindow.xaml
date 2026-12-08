@@ -73,6 +73,13 @@
                           Header="{x:Static res:Strings.MenuResetView}"
                           InputGestureText="Ctrl+R"
                           Click="ResetView_Click" />
+                <MenuItem x:Name="MenuRotateLeft"
+                          Header="{x:Static res:Strings.MenuRotateLeft}"
+                          Click="RotateLeft_Click" />
+                <MenuItem x:Name="MenuRotateRight"
+                          Header="{x:Static res:Strings.MenuRotateRight}"
+                          Click="RotateRight_Click" />
+                <Separator />
                 <MenuItem x:Name="MenuChangeRatio" Header="{x:Static res:Strings.MenuChangeRatio}">
                     <MenuItem Header="1:1" Tag="1:1" Click="RatioMenuItem_Click" />
                     <MenuItem Header="4:3" Tag="4:3" Click="RatioMenuItem_Click" />
@@ -215,6 +222,23 @@
                                 Click="SwapFixed_Click" />
                         <TextBlock Text="{x:Static res:Strings.Px}" Style="{StaticResource ToolbarLabelStyle}" Margin="4,0,0,0" />
                     </StackPanel>
+                    <Border Width="1" Background="{StaticResource BorderBrush}" Margin="2,2,12,2" />
+                    <TextBlock Text="{x:Static res:Strings.ToolbarRotate}" Style="{StaticResource ToolbarLabelStyle}" />
+                    <Button x:Name="RotateLeftButton"
+                            Content="↺"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            MinWidth="30"
+                            Padding="6,2"
+                            ToolTip="{x:Static res:Strings.RotateLeftTip}"
+                            Click="RotateLeft_Click" />
+                    <Button x:Name="RotateRightButton"
+                            Content="↻"
+                            Style="{StaticResource ToolbarButtonStyle}"
+                            MinWidth="30"
+                            Padding="6,2"
+                            Margin="0"
+                            ToolTip="{x:Static res:Strings.RotateRightTip}"
+                            Click="RotateRight_Click" />
                 </StackPanel>
 
                 <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">

@@ -32,6 +32,12 @@ public sealed class ImageItem : INotifyPropertyChanged
 
     public ImageViewState ViewState { get; } = new();
 
+    /// <summary>
+    /// ディスク上の画像へ未保存の回転角度（0 / 90 / 180 / 270）。
+    /// 画像を再選択したときの再適用と、上書き保存後の二重回転防止に使う。
+    /// </summary>
+    public int RotationDegrees { get; set; }
+
     public BitmapSource? Thumbnail
     {
         get => _thumbnail;

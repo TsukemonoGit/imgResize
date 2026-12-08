@@ -250,6 +250,12 @@ public partial class MainWindow : Window
         MenuSave.IsEnabled = canSave;
         MenuSaveAs.IsEnabled = canSave;
         MenuResetView.IsEnabled = canSave;
+
+        var canRotate = state == EditorState.Editing && hasImage;
+        RotateLeftButton.IsEnabled = canRotate;
+        RotateRightButton.IsEnabled = canRotate;
+        MenuRotateLeft.IsEnabled = canRotate;
+        MenuRotateRight.IsEnabled = canRotate;
     }
 
     private void SaveSettings()
@@ -468,7 +474,7 @@ public partial class MainWindow : Window
 
         try
         {
-            var loaded = await Task.Run(() => ImageProcessor.Load(item.FilePath), cts.Token);
+            var loaded = await Task.Run(() => ImageProcessor.Load(item.FilePath, item.RotationDegrees), cts.Token);
             if (cts.IsCancellationRequested || !ReferenceEquals(FileList.SelectedItem, item))
             {
                 loaded.Dispose();
@@ -561,10 +567,17 @@ public partial class MainWindow : Window
         item.ThumbnailLoading = true;
         try
         {
-            var result = await Task.Run(() => ImageProcessor.LoadThumbnail(item.FilePath));
+            var rotation = item.RotationDegrees;
+            var result = await Task.Run(() => ImageProcessor.LoadThumbnail(item.FilePath, rotation));
             if (result is null)
             {
                 item.ThumbnailFailed = true;
+                return;
+            }
+
+            // 読み込み中に回転された場合は、回転処理側が新しい向きのサムネイルを設定済み。
+            if (item.RotationDegrees != rotation)
+            {
                 return;
             }
 
@@ -643,6 +656,68 @@ public partial class MainWindow : Window
 
         Crop.ResetView();
         UpdateStatus();
+    }
+
+    private async void RotateLeft_Click(object sender, RoutedEventArgs e) => await RotateAsync(clockwise: false);
+
+    private async void RotateRight_Click(object sender, RoutedEventArgs e) => await RotateAsync(clockwise: true);
+
+    /// <summary>
+    /// 選択中の画像を 90 度回転する。
+    /// 画像本体を回転させるため、プレビュー・トリミング座標・書き出し結果の向きが一致する。
+    /// </summary>
+    private async Task RotateAsync(bool clockwise)
+    {
+        if (_state != EditorState.Editing || _currentImage is null || _currentItem is null)
+        {
+            return;
+        }
+
+        var loaded = _currentImage;
+        var item = _currentItem;
+
+        SetState(EditorState.Loading);
+        BusyText.Text = string.Format(Strings.RotatingFileFormat, item.FileName);
+        _statusMessage = BusyText.Text;
+        UpdateStatus();
+
+        try
+        {
+            await Task.Run(() => ImageProcessor.Rotate90(loaded, clockwise));
+
+            // 回転中に選択が変わっていた場合は、古い画像の結果を UI へ反映しない。
+            if (!ReferenceEquals(_currentImage, loaded) || !ReferenceEquals(_currentItem, item))
+            {
+                return;
+            }
+
+            // 回転後は向きが変わるため、位置とズームをリセットして枠全体を見せる。
+            item.RotationDegrees = ImageProcessor.NormalizeRotation(item.RotationDegrees + (clockwise ? 90 : -90));
+            item.ViewState.Reset();
+            item.SetDimensions(loaded.Width, loaded.Height);
+            item.Thumbnail = loaded.Thumbnail;
+            item.ThumbnailFailed = false;
+            item.IsDirty = true;
+
+            Crop.Source = loaded.Preview;
+            Crop.SetViewState(1d, 0.5d, 0.5d);
+
+            _statusMessage = Strings.Ready;
+            SetState(EditorState.Editing);
+            UpdateStatus();
+        }
+        catch (Exception ex)
+        {
+            SetState(EditorState.Error);
+            _statusMessage = string.Format(Strings.RotateFailedMessage, ex.Message);
+            UpdateStatus();
+            MessageBox.Show(
+                this,
+                _statusMessage,
+                Strings.ErrorTitle,
+                MessageBoxButton.OK,
+                MessageBoxImage.Error);
+        }
     }
 
     private void RatioPreset_Checked(object sender, RoutedEventArgs e)
@@ -944,6 +1019,9 @@ public partial class MainWindow : Window
                     StringComparison.OrdinalIgnoreCase))
             {
                 item.SetDimensions(outputSize.Width, outputSize.Height);
+
+                // 上書き保存で回転がファイルへ焼き込まれたため、次回読み込み時の二重適用を防ぐ。
+                item.RotationDegrees = 0;
             }
 
             _statusMessage = string.Format(Strings.SaveCompletedFormat, Path.GetFileName(targetPath));

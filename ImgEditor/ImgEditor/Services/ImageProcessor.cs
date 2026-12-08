@@ -24,13 +24,25 @@ public sealed class LoadedImage : IDisposable
 
     public MagickImage Image { get; }
 
-    public BitmapSource Preview { get; }
+    public BitmapSource Preview { get; private set; }
 
-    public BitmapSource Thumbnail { get; }
+    public BitmapSource Thumbnail { get; private set; }
 
-    public int Width { get; }
+    public int Width { get; private set; }
 
-    public int Height { get; }
+    public int Height { get; private set; }
+
+    /// <summary>
+    /// 回転後のプレビュー・サムネイル・寸法へ差し替える。
+    /// 画像本体と表示用ビットマップの向きを常に一致させるため、ImageProcessor からのみ呼ぶ。
+    /// </summary>
+    internal void UpdateVisuals(int width, int height, BitmapSource preview, BitmapSource thumbnail)
+    {
+        Width = width;
+        Height = height;
+        Preview = preview;
+        Thumbnail = thumbnail;
+    }
 
     public void Dispose() => Image.Dispose();
 }
@@ -44,28 +56,15 @@ public static class ImageProcessor
     private const int PreviewMaxEdge = 2560;
     private const int ThumbnailMaxEdge = 96;
 
-    public static LoadedImage Load(string filePath)
+    public static LoadedImage Load(string filePath, int rotationDegrees = 0)
     {
         var image = new MagickImage(filePath);
         try
         {
             PrepareForDisplay(image);
+            ApplyRotation(image, rotationDegrees);
 
-            var width = checked((int)image.Width);
-            var height = checked((int)image.Height);
-
-            using var preview = image.Clone();
-            if (width > PreviewMaxEdge || height > PreviewMaxEdge)
-            {
-                preview.Resize(new MagickGeometry(PreviewMaxEdge, PreviewMaxEdge) { Greater = true });
-            }
-
-            var previewBitmap = ToBitmapSource(preview);
-
-            using var thumbnail = preview.Clone();
-            thumbnail.Resize(new MagickGeometry(ThumbnailMaxEdge, ThumbnailMaxEdge) { Greater = true });
-            var thumbnailBitmap = ToBitmapSource(thumbnail);
-
+            var (previewBitmap, thumbnailBitmap, width, height) = BuildVisuals(image);
             return new LoadedImage(image, previewBitmap, thumbnailBitmap, width, height);
         }
         catch
@@ -75,12 +74,13 @@ public static class ImageProcessor
         }
     }
 
-    public static ThumbnailResult? LoadThumbnail(string filePath)
+    public static ThumbnailResult? LoadThumbnail(string filePath, int rotationDegrees = 0)
     {
         try
         {
             using var image = new MagickImage(filePath);
             PrepareForDisplay(image);
+            ApplyRotation(image, rotationDegrees);
 
             var width = checked((int)image.Width);
             var height = checked((int)image.Height);
@@ -93,6 +93,68 @@ public static class ImageProcessor
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// 読み込み済み画像を 90 度回転し、プレビュー・サムネイル・寸法を作り直す。
+    /// 画像本体を直接回転させることで、トリミング座標と書き出し結果の向きを一致させる。
+    /// </summary>
+    public static void Rotate90(LoadedImage loaded, bool clockwise)
+    {
+        // Magick.NET 15 では 90 度単位の回転も汎用 Rotate を使う。
+        // 90 の倍数は補間なしで処理される。
+        loaded.Image.Rotate(clockwise ? 90 : -90);
+        loaded.Image.ResetPage();
+
+        var (previewBitmap, thumbnailBitmap, width, height) = BuildVisuals(loaded.Image);
+        loaded.UpdateVisuals(width, height, previewBitmap, thumbnailBitmap);
+    }
+
+    /// <summary>
+    /// 回転角度を 0 / 90 / 180 / 270 のいずれかへ正規化する。
+    /// 想定外の値は最寄りの 90 度単位へ丸め、表示と保存の向きを揃える。
+    /// </summary>
+    public static int NormalizeRotation(int degrees)
+    {
+        var normalized = ((degrees % 360) + 360) % 360;
+        return (int)(Math.Round(normalized / 90d, MidpointRounding.AwayFromZero) * 90) % 360;
+    }
+
+    private static void ApplyRotation(IMagickImage<byte> image, int rotationDegrees)
+    {
+        switch (NormalizeRotation(rotationDegrees))
+        {
+            case 90:
+                image.Rotate(90);
+                image.ResetPage();
+                break;
+            case 180:
+                image.Rotate(180);
+                image.ResetPage();
+                break;
+            case 270:
+                image.Rotate(-90);
+                image.ResetPage();
+                break;
+        }
+    }
+
+    private static (BitmapSource Preview, BitmapSource Thumbnail, int Width, int Height) BuildVisuals(IMagickImage<byte> image)
+    {
+        var width = checked((int)image.Width);
+        var height = checked((int)image.Height);
+
+        using var preview = image.Clone();
+        if (width > PreviewMaxEdge || height > PreviewMaxEdge)
+        {
+            preview.Resize(new MagickGeometry(PreviewMaxEdge, PreviewMaxEdge) { Greater = true });
+        }
+
+        var previewBitmap = ToBitmapSource(preview);
+
+        using var thumbnail = preview.Clone();
+        thumbnail.Resize(new MagickGeometry(ThumbnailMaxEdge, ThumbnailMaxEdge) { Greater = true });
+        return (previewBitmap, ToBitmapSource(thumbnail), width, height);
     }
 
     /// <summary>

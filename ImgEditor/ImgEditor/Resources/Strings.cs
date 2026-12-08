@@ -27,6 +27,8 @@ public static class Strings
     public static string MenuSaveAs => Get(nameof(MenuSaveAs));
     public static string MenuExit => Get(nameof(MenuExit));
     public static string MenuResetView => Get(nameof(MenuResetView));
+    public static string MenuRotateLeft => Get(nameof(MenuRotateLeft));
+    public static string MenuRotateRight => Get(nameof(MenuRotateRight));
     public static string MenuChangeRatio => Get(nameof(MenuChangeRatio));
     public static string MenuCustomRatio => Get(nameof(MenuCustomRatio));
     public static string MenuSettingsDialog => Get(nameof(MenuSettingsDialog));
@@ -35,6 +37,9 @@ public static class Strings
     public static string ToolbarRatio => Get(nameof(ToolbarRatio));
     public static string ToolbarFormat => Get(nameof(ToolbarFormat));
     public static string ToolbarResolution => Get(nameof(ToolbarResolution));
+    public static string ToolbarRotate => Get(nameof(ToolbarRotate));
+    public static string RotateLeftTip => Get(nameof(RotateLeftTip));
+    public static string RotateRightTip => Get(nameof(RotateRightTip));
     public static string ToolbarSave => Get(nameof(ToolbarSave));
     public static string ToolbarSaveAs => Get(nameof(ToolbarSaveAs));
     public static string ToolbarCustom => Get(nameof(ToolbarCustom));
@@ -88,6 +93,8 @@ public static class Strings
     public static string ConfirmSwitchFolderMessage => Get(nameof(ConfirmSwitchFolderMessage));
     public static string ErrorTitle => Get(nameof(ErrorTitle));
     public static string LoadFailedMessage => Get(nameof(LoadFailedMessage));
+    public static string RotateFailedMessage => Get(nameof(RotateFailedMessage));
+    public static string RotatingFileFormat => Get(nameof(RotatingFileFormat));
     public static string SaveFailedMessage => Get(nameof(SaveFailedMessage));
     public static string FolderOpenFailed => Get(nameof(FolderOpenFailed));
     public static string NoImagesInFolder => Get(nameof(NoImagesInFolder));

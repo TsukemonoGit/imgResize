@@ -1,5 +1,7 @@
 using System.Windows;
+using System.Windows.Media.Imaging;
 using ImageMagick;
+using ImageMagick.Drawing;
 using ImgEditor.Models;
 using ImgEditor.Services;
 
@@ -103,4 +105,103 @@ public sealed class ImageProcessorTests : IDisposable
         Assert.Equal(60u, result.Width);
         Assert.Equal(40u, result.Height);
     }
+
+    [Fact]
+    public void Load_AppliesClockwiseRotationToDimensionsAndPreview()
+    {
+        var path = CreateLeftRedRightBlueImage();
+
+        using var loaded = ImageProcessor.Load(path, 90);
+
+        Assert.Equal(1, loaded.Width);
+        Assert.Equal(2, loaded.Height);
+
+        // 時計回りに 90 度回転すると、左の赤が上・右の青が下へ移動する。
+        var pixels = CopyPixels(loaded.Preview);
+        Assert.True(IsRed(pixels, 0));
+        Assert.True(IsBlue(pixels, 4));
+    }
+
+    [Fact]
+    public void Rotate90_ClockwiseThenCounterClockwise_RestoresOrientation()
+    {
+        var path = CreateLeftRedRightBlueImage();
+        using var loaded = ImageProcessor.Load(path);
+
+        ImageProcessor.Rotate90(loaded, clockwise: true);
+
+        Assert.Equal(1, loaded.Width);
+        Assert.Equal(2, loaded.Height);
+        var rotated = CopyPixels(loaded.Preview);
+        Assert.True(IsRed(rotated, 0));
+        Assert.True(IsBlue(rotated, 4));
+
+        ImageProcessor.Rotate90(loaded, clockwise: false);
+
+        Assert.Equal(2, loaded.Width);
+        Assert.Equal(1, loaded.Height);
+        var restored = CopyPixels(loaded.Preview);
+        Assert.True(IsRed(restored, 0));
+        Assert.True(IsBlue(restored, 4));
+    }
+
+    [Fact]
+    public void Export_AfterRotation_WritesRotatedOrientation()
+    {
+        var path = CreateLeftRedRightBlueImage();
+        using var loaded = ImageProcessor.Load(path, 90);
+        var target = Path.Combine(_directory, "rotated.png");
+
+        ImageProcessor.Export(
+            loaded.Image,
+            new Int32Rect(0, 0, loaded.Width, loaded.Height),
+            1,
+            2,
+            OutputFormat.Png,
+            90,
+            target);
+
+        using var result = ImageProcessor.Load(target);
+        Assert.Equal(1, result.Width);
+        Assert.Equal(2, result.Height);
+        var pixels = CopyPixels(result.Preview);
+        Assert.True(IsRed(pixels, 0));
+        Assert.True(IsBlue(pixels, 4));
+    }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(90, 90)]
+    [InlineData(180, 180)]
+    [InlineData(270, 270)]
+    [InlineData(-90, 270)]
+    [InlineData(450, 90)]
+    public void NormalizeRotation_RoundsToQuarterTurns(int input, int expected)
+    {
+        Assert.Equal(expected, ImageProcessor.NormalizeRotation(input));
+    }
+
+    private string CreateLeftRedRightBlueImage()
+    {
+        var path = Path.Combine(_directory, "rotate-source.png");
+        using var image = new MagickImage(MagickColors.Red, 2, 1);
+        new Drawables()
+            .FillColor(MagickColors.Blue)
+            .Rectangle(1, 0, 1, 0)
+            .Draw(image);
+        image.Write(path);
+        return path;
+    }
+
+    private static byte[] CopyPixels(BitmapSource source)
+    {
+        var stride = source.PixelWidth * 4;
+        var pixels = new byte[stride * source.PixelHeight];
+        source.CopyPixels(pixels, stride, 0);
+        return pixels;
+    }
+
+    private static bool IsRed(byte[] bgra, int offset) => bgra[offset + 2] > 200 && bgra[offset] < 50;
+
+    private static bool IsBlue(byte[] bgra, int offset) => bgra[offset] > 200 && bgra[offset + 2] < 50;
 }
