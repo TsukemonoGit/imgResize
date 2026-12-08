@@ -1,6 +1,7 @@
 name: Release
 
-# v1.2.3 のようなタグを push すると Release を作成する。
+# v1.2.3 タグの push で Release を作成する。
+# workflow_dispatch（手動実行）はビルド確認用で、Release は作成しない。
 on:
   push:
     tags:
@@ -21,12 +22,14 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: "10.0.x"
+        uses: actions/setup-dotnet@v6
+
+      # 実際に選択された SDK をログに残す（global.json が効いているかの確認用）。
+      - name: Show SDK version
+        run: dotnet --version
 
       - name: Restore
         run: dotnet restore ImgEditor/ImgEditor.slnx
@@ -38,12 +41,24 @@ jobs:
       - name: Test
         run: dotnet test ImgEditor/ImgEditor.slnx --configuration Release --no-build
 
-      # タグ名から "v" を除いた値をアセンブリのバージョンに反映する。
-      # 自包含 (win-x64) で出力し、.NET ランタイム未導入の環境でも起動できるようにする。
+      # バージョンはタグから決める。タグ以外（手動実行）は有効なプレリリース版へ
+      # フォールバックする。"main" や空文字など NuGet が解釈できない値を
+      # -p:Version に渡すと restore が MSB4181 で失敗するため、必ず有効な値にする。
       - name: Publish
         shell: pwsh
         run: |
-          $version = $env:GITHUB_REF_NAME -replace '^v', ''
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -notmatch '^v(?<v>\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)$') {
+              Write-Error "Unsupported tag format: $env:GITHUB_REF_NAME (expected vX.Y.Z)"
+              exit 1
+            }
+            $version = $Matches['v']
+          }
+          else {
+            $version = "0.0.0-ci.$($env:GITHUB_RUN_NUMBER)"
+          }
+          Write-Host "Publish version: $version"
+
           dotnet publish ImgEditor/ImgEditor/ImgEditor.csproj `
             --configuration Release `
             --runtime win-x64 `
@@ -58,14 +73,20 @@ jobs:
       - name: Create archive
         shell: pwsh
         run: |
-          $name = "ImgEditor-$env:GITHUB_REF_NAME-win-x64"
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $name = "ImgEditor-$env:GITHUB_REF_NAME-win-x64"
+          }
+          else {
+            $name = "ImgEditor-ci-$env:GITHUB_RUN_NUMBER-win-x64"
+          }
           Compress-Archive -Path publish/* -DestinationPath "$name.zip"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      # タグ名を含む Release を自動作成し、zip を添付する。
+      # タグ push のときだけ Release を作成する（手動実行にはタグが無いため作成しない）。
       # ハイフンを含むタグ (例: v1.0.0-beta.1) はプレリリース扱いにする。
       - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v3
         with:
           files: ImgEditor-${{ github.ref_name }}-win-x64.zip
           generate_release_notes: true
